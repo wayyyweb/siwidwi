@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Siwi Dwi Nugroho — Full Stack Web Developer</title>
+<meta name="description" content="Siwi Dwi Nugroho, Full Stack Web Developer. Membangun website modern, cepat, responsif, dan scalable dengan PHP, MySQL, JavaScript & Bootstrap.">
+<meta name="keywords" content="Siwi Dwi Nugroho, Full Stack Developer, PHP Developer, Web Developer Indonesia, WayyyWeb">
+<meta name="author" content="Siwi Dwi Nugroho">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://siwidwinugroho.vercel.app/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Siwi Dwi Nugroho — Full Stack Web Developer">
+<meta property="og:description" content="Building Modern Websites with Clean Code & Great User Experience.">
+<meta property="og:image" content="https://placehold.co/1200x630/3B82F6/FFFFFF/png?text=Siwi+Dwi+Nugroho">
+<meta property="og:url" content="https://siwidwinugroho.vercel.app/">
+<meta property="og:site_name" content="Siwi Dwi Nugroho Portfolio">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Siwi Dwi Nugroho — Full Stack Web Developer">
+<meta name="twitter:description" content="Building Modern Websites with Clean Code & Great User Experience.">
+<meta name="twitter:image" content="https://placehold.co/1200x630/3B82F6/FFFFFF/png?text=Siwi+Dwi+Nugroho">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="img/wayyy.jpg">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Siwi Dwi Nugroho",
+  "jobTitle": "Full Stack Web Developer",
+  "url": "https://siwidwinugroho.vercel.app/",
+  "sameAs": [
+    "https://instagram.com/siwayyyyyyy",
+    "https://wa.me/6285712533746"
+  ],
+  "email": "mailto:nsiwidwi@gmail.com"
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- AOS -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<!-- Main Stylesheet -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-ring"></div>
+    <div class="preloader-logo">SiwiDwi</div>
+    <div class="preloader-text">Menyiapkan pengalaman terbaik<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
+  </div>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<!-- ============ SCROLL PROGRESS BAR ============ -->
+<div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+
+<!-- ============ PARTICLES BACKGROUND (HERO) ============ -->
+<div id="particles-js" aria-hidden="true"></div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg navbar-glass fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#hero">
+      <span class="brand-mark">Siwi<span class="text-grad">Dwi</span></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Buka menu navigasi">
+      <span class="toggler-line"></span>
+      <span class="toggler-line"></span>
+      <span class="toggler-line"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link magnetic" href="#about">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link magnetic" href="#skills">Keahlian</a></li>
+        <li class="nav-item"><a class="nav-link magnetic" href="#experience">Pengalaman</a></li>
+        <li class="nav-item"><a class="nav-link magnetic" href="#portfolio">Portofolio</a></li>
+        <li class="nav-item"><a class="nav-link magnetic" href="#services">Layanan</a></li>
+        <li class="nav-item"><a class="nav-link magnetic" href="#testimonials">Testimoni</a></li>
+        <li class="nav-item"><a class="nav-link magnetic" href="#contact">Kontak</a></li>
+        <li class="nav-item ms-lg-2">
+          <a href="#contact" class="btn btn-nav-cta magnetic">Hubungi Saya</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <div class="hero-blob blob-1" aria-hidden="true"></div>
+  <div class="hero-blob blob-2" aria-hidden="true"></div>
+  <div class="hero-blob blob-3" aria-hidden="true"></div>
+
+  <svg class="hero-shapes" aria-hidden="true">
+    <circle class="shape shape-circle" cx="10%" cy="20%" r="6"></circle>
+    <rect class="shape shape-square" x="85%" y="15%" width="14" height="14" rx="4"></rect>
+    <polygon class="shape shape-tri" points="0,10 10,-8 20,10"></polygon>
+  </svg>
+
+  <div class="container hero-container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-7" data-aos="fade-right" data-aos-duration="900">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Tersedia untuk proyek baru</p>
+        <h1 class="hero-title">
+          Halo, saya <span class="text-grad">Siwi Dwi Nugroho</span>
+        </h1>
+        <h2 class="hero-role">
+          Saya seorang <span id="typed-role" class="typed-role"></span><span class="typed-cursor">|</span>
+        </h2>
+        <p class="hero-desc">Building Modern Websites with Clean Code &amp; Great User Experience.</p>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-grad-primary magnetic ripple">Lihat Portofolio <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#contact" class="btn btn-outline-glass magnetic ripple">Hubungi Saya</a>
+          <a href="#" class="btn btn-outline-glass magnetic ripple" id="downloadCvBtn"><i class="fa-solid fa-download"></i> Download CV</a>
+        </div>
+        <a href="https://wayyyweb.vercel.app" target="_blank" rel="noopener" class="hero-wayyy magnetic">
+          <i class="fa-solid fa-bolt"></i> Kunjungi WayyyWeb
+        </a>
+      </div>
+
+      <div class="col-lg-5 text-center" data-aos="fade-left" data-aos-duration="900">
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-glow"></div>
+          <div class="hero-photo-blur"></div>
+          <div class="hero-photo-border">
+            <img src="img/wayyy.jpg" alt="Foto profil Siwi Dwi Nugroho" class="hero-photo" width="360" height="360" loading="eager">
+            <span class="hero-photo-shine"></span>
+          </div>
+          <div class="hero-badge hero-badge-1"><i class="fa-brands fa-php"></i></div>
+          <div class="hero-badge hero-badge-2"><i class="fa-solid fa-database"></i></div>
+          <div class="hero-badge hero-badge-3"><i class="fa-brands fa-js"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,64 C240,120 480,0 720,32 C960,64 1200,112 1440,64 L1440,120 L0,120 Z"></path>
+  </svg>
+
+  <a href="#about" class="scroll-cue magnetic" aria-label="Gulir ke bawah">
+    <span></span>
+  </a>
+</header>
+
+<main>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head text-center" data-aos="fade-up">
+      <p class="section-eyebrow">Tentang Saya</p>
+      <h2 class="section-title">Developer yang fokus pada <span class="text-grad">hasil nyata</span></h2>
+    </div>
+
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="about-photo-wrap">
+          <img src="https://placehold.co/560x640/EEF2FF/3B82F6/png?text=Siwi+Dwi+Nugroho" alt="Ilustrasi Siwi Dwi Nugroho bekerja" class="about-photo" loading="lazy">
+          <div class="about-photo-card floating">
+            <i class="fa-solid fa-code"></i>
+            <div>
+              <strong>4+</strong>
+              <span>Tahun Ngoding</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <p class="about-text">
+          Saya adalah seorang <strong>Full Stack Web Developer</strong> yang berfokus pada pengembangan website modern, cepat, responsif, scalable, dan mudah dikembangkan. Saya memiliki pengalaman membangun website company profile, landing page, website UMKM, website desa, dashboard admin, toko online, hingga sistem administrasi berbasis PHP Native dan MySQL.
+        </p>
+        <div class="row g-3 mt-2">
+          <div class="col-6 col-md-3">
+            <div class="glass-card stat-card">
+              <span class="stat-num" data-count="120">0</span><span class="stat-plus">+</span>
+              <p>Project Selesai</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="glass-card stat-card">
+              <span class="stat-num" data-count="100">0</span><span class="stat-plus">%</span>
+              <p>Website Responsive</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="glass-card stat-card">
+              <span class="stat-num" data-count="24">0</span><span class="stat-plus">/7</span>
+              <p>Client Support</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="glass-card stat-card">
+              <span class="stat-num" data-count="48">0</span><span class="stat-plus">h</span>
+              <p>Fast Deployment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <div class="section-head text-center" data-aos="fade-up">
+      <p class="section-eyebrow">Keahlian</p>
+      <h2 class="section-title">Tools &amp; teknologi yang saya <span class="text-grad">kuasai</span></h2>
+    </div>
+
+    <div class="row gy-4">
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="glass-card skill-card">
+          <h3><i class="fa-solid fa-code"></i> Programming Languages</h3>
+          <div class="progress-skill" data-percent="90"><span class="progress-skill-label">PHP</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">90%</span></div>
+          <div class="progress-skill" data-percent="88"><span class="progress-skill-label">JavaScript</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">88%</span></div>
+          <div class="progress-skill" data-percent="95"><span class="progress-skill-label">HTML5</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">95%</span></div>
+          <div class="progress-skill" data-percent="92"><span class="progress-skill-label">CSS3</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">92%</span></div>
+          <div class="progress-skill" data-percent="85"><span class="progress-skill-label">SQL</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">85%</span></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card skill-card">
+          <h3><i class="fa-solid fa-layer-group"></i> Framework &amp; Database</h3>
+          <div class="progress-skill" data-percent="88"><span class="progress-skill-label">Bootstrap 5</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">88%</span></div>
+          <div class="progress-skill" data-percent="80"><span class="progress-skill-label">Chart.js</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">80%</span></div>
+          <div class="progress-skill" data-percent="85"><span class="progress-skill-label">AJAX</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">85%</span></div>
+          <div class="progress-skill" data-percent="90"><span class="progress-skill-label">MySQL</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">90%</span></div>
+          <div class="progress-skill" data-percent="82"><span class="progress-skill-label">phpMyAdmin</span><div class="progress-skill-track"><div class="progress-skill-fill"></div></div><span class="progress-skill-value">82%</span></div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="glass-card skill-card">
+          <h3><i class="fa-solid fa-toolbox"></i> Tools</h3>
+          <div class="tool-badges">
+            <span class="tool-badge tilt"><i class="fa-solid fa-code"></i> VS Code</span>
+            <span class="tool-badge tilt"><i class="fa-solid fa-server"></i> XAMPP</span>
+            <span class="tool-badge tilt"><i class="fa-brands fa-git-alt"></i> Git</span>
+            <span class="tool-badge tilt"><i class="fa-brands fa-github"></i> GitHub</span>
+            <span class="tool-badge tilt"><i class="fa-solid fa-cloud"></i> Vercel</span>
+            <span class="tool-badge tilt"><i class="fa-solid fa-globe"></i> Hostinger</span>
+            <span class="tool-badge tilt"><i class="fa-solid fa-server"></i> ByetHost</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card skill-card">
+          <h3><i class="fa-solid fa-diagram-project"></i> Web Development</h3>
+          <div class="circular-grid">
+            <div class="circular-progress" data-percent="95">
+              <svg viewBox="0 0 120 120"><circle class="cp-bg" cx="60" cy="60" r="52"></circle><circle class="cp-fill" cx="60" cy="60" r="52"></circle></svg>
+              <span class="cp-value">95%</span>
+              <p>Full Stack Dev</p>
+            </div>
+            <div class="circular-progress" data-percent="93">
+              <svg viewBox="0 0 120 120"><circle class="cp-bg" cx="60" cy="60" r="52"></circle><circle class="cp-fill" cx="60" cy="60" r="52"></circle></svg>
+              <span class="cp-value">93%</span>
+              <p>Responsive</p>
+            </div>
+            <div class="circular-progress" data-percent="90">
+              <svg viewBox="0 0 120 120"><circle class="cp-bg" cx="60" cy="60" r="52"></circle><circle class="cp-fill" cx="60" cy="60" r="52"></circle></svg>
+              <span class="cp-value">90%</span>
+              <p>REST API</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE TIMELINE ============ -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-head text-center" data-aos="fade-up">
+      <p class="section-eyebrow">Pengalaman</p>
+      <h2 class="section-title">Perjalanan <span class="text-grad">karier</span> saya</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item" data-aos="fade-right">
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card">
+          <span class="timeline-year">2026 — Sekarang</span>
+          <h3>Founder &amp; Lead Developer — WayyyWeb</h3>
+          <p>Membangun studio pengembangan website untuk UMKM, sekolah, desa, dan bisnis, mulai dari desain hingga deployment.</p>
+        </div>
+      </div>
+      <div class="timeline-item" data-aos="fade-left">
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card">
+          <span class="timeline-year"> Juni 2022 — April 2026</span>
+          <h3>Operator Mixer - PT Jin Hee Indonesia</h3>
+          <p>Memproses bahan baku dan bahan kimia untuk kebutuhan produksi list figura</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="section section-alt" id="portfolio">
+  <div class="container">
+    <div class="section-head text-center" data-aos="fade-up">
+      <p class="section-eyebrow">Portofolio</p>
+      <h2 class="section-title">Proyek yang pernah saya <span class="text-grad">kerjakan</span></h2>
+    </div>
+
+    <div class="portfolio-filter" data-aos="fade-up">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="profile">Company Profile</button>
+      <button class="filter-btn" data-filter="ecommerce">E-Commerce</button>
+      <button class="filter-btn" data-filter="dashboard">Dashboard</button>
+      <button class="filter-btn" data-filter="landing">Landing Page</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid">
+
+      <div class="portfolio-item" data-cat="profile" data-aos="zoom-in">
+        <div class="portfolio-card">
+          <div class="portfolio-img"><img src="img/cendana.png" alt="Website Company Profile" loading="lazy"></div>
+          <div class="portfolio-overlay">
+            <h3>Website Company Profile</h3>
+            <p>Company profile modern untuk memperkenalkan bisnis secara profesional.</p>
+            <div class="portfolio-tech"><span>PHP</span><span>Bootstrap</span><span>MySQL</span></div>
+            <div class="portfolio-actions">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="profile" data-aos="zoom-in" data-aos-delay="50">
+        <div class="portfolio-card">
+          <div class="portfolio-img"><img src="img/desa.png" alt="Website Desa" loading="lazy"></div>
+          <div class="portfolio-overlay">
+            <h3>Website Desa</h3>
+            <p>Portal informasi desa dengan sistem berita dan layanan administrasi warga.</p>
+            <div class="portfolio-tech"><span>PHP Native</span><span>MySQL</span><span>AJAX</span></div>
+            <div class="portfolio-actions">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="landing" data-aos="zoom-in">
+        <div class="portfolio-card">
+          <div class="portfolio-img"><img src="img/travel.png" alt="Landing Page" loading="lazy"></div>
+          <div class="portfolio-overlay">
+            <h3>Landing Page</h3>
+            <p>Landing page konversi tinggi dengan animasi scroll yang halus.</p>
+            <div class="portfolio-tech"><span>HTML5</span><span>CSS3</span><span>GSAP</span></div>
+            <div class="portfolio-actions">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="ecommerce" data-aos="zoom-in" data-aos-delay="50">
+        <div class="portfolio-card">
+          <div class="portfolio-img"><img src="img/kaos.png" alt="E-Commerce" loading="lazy"></div>
+          <div class="portfolio-overlay">
+            <h3>E-Commerce</h3>
+            <p>Toko online lengkap dengan keranjang, pembayaran, dan manajemen produk.</p>
+            <div class="portfolio-tech"><span>PHP</span><span>MySQL</span><span>Bootstrap</span></div>
+            <div class="portfolio-actions">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="dashboard" data-aos="zoom-in">
+        <div class="portfolio-card">
+          <div class="portfolio-img"><img src="img/dashboard.jpeg" alt="Dashboard Admin" loading="lazy"></div>
+          <div class="portfolio-overlay">
+            <h3>Dashboard Admin</h3>
+            <p>Panel admin dengan visualisasi data real-time menggunakan Chart.js.</p>
+            <div class="portfolio-tech"><span>Chart.js</span><span>AJAX</span><span>MySQL</span></div>
+            <div class="portfolio-actions">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="dashboard" data-aos="zoom-in" data-aos-delay="50">
+        <div class="portfolio-card">
+          <div class="portfolio-img"><img src="img/gudang.png" alt="Inventory System" loading="lazy"></div>
+          <div class="portfolio-overlay">
+            <h3>Inventory System</h3>
+            <p>Sistem manajemen stok barang dengan laporan otomatis dan multi user.</p>
+            <div class="portfolio-tech"><span>PHP Native</span><span>MySQL</span><span>Auth</span></div>
+            <div class="portfolio-actions">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-item" data-cat="dashboard" data-aos="zoom-in" data-aos-delay="50">
+        <div class="portfolio-card">
+          <div class="portfolio-img"><img src="img/ojol.jpeg" alt="Sistem Rekap Admin" loading="lazy"></div>
+          <div class="portfolio-overlay">
+            <h3>Sistem Rekap Admin</h3>
+            <p>Sistem rekap data administrasi otomatis untuk mempercepat kerja tim.</p>
+            <div class="portfolio-tech"><span>PHP</span><span>MySQL</span><span>Export Excel</span></div>
+            <div class="portfolio-actions">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head text-center" data-aos="fade-up">
+      <p class="section-eyebrow">Layanan</p>
+      <h2 class="section-title">Apa yang bisa saya <span class="text-grad">bantu?</span></h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <div class="glass-card service-card">
+          <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+          <h3>Website Company Profile</h3>
+          <p>Profil bisnis digital yang meyakinkan dan mudah dikelola.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="glass-card service-card">
+          <div class="service-icon"><i class="fa-solid fa-store"></i></div>
+          <h3>Website UMKM</h3>
+          <p>Solusi digital terjangkau untuk mengembangkan usaha kecil menengah.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card service-card">
+          <div class="service-icon"><i class="fa-solid fa-rocket"></i></div>
+          <h3>Landing Page</h3>
+          <p>Halaman konversi tinggi yang dirancang untuk menjual dan mengonversi.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <div class="glass-card service-card">
+          <div class="service-icon"><i class="fa-solid fa-school"></i></div>
+          <h3>Website Sekolah</h3>
+          <p>Portal sekolah dengan informasi akademik dan berita terkini.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="glass-card service-card">
+          <div class="service-icon"><i class="fa-solid fa-house-flag"></i></div>
+          <h3>Website Desa</h3>
+          <p>Portal transparansi dan layanan administrasi digital untuk desa.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card service-card">
+          <div class="service-icon"><i class="fa-solid fa-gauge-high"></i></div>
+          <h3>Dashboard</h3>
+          <p>Panel kontrol data dengan visualisasi interaktif dan real-time.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <div class="glass-card service-card">
+          <div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+          <h3>E-Commerce</h3>
+          <p>Toko online lengkap dengan sistem pembayaran dan manajemen stok.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="glass-card service-card">
+          <div class="service-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+          <h3>Custom Web App</h3>
+          <p>Aplikasi web sesuai kebutuhan spesifik bisnis Anda.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card service-card">
+          <div class="service-icon"><i class="fa-solid fa-wrench"></i></div>
+          <h3>Maintenance &amp; Deployment</h3>
+          <p>Perawatan, update, dan deployment website ke server pilihan Anda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH STACK ============ -->
+<section class="section section-alt" id="techstack">
+  <div class="container">
+    <div class="section-head text-center" data-aos="fade-up">
+      <p class="section-eyebrow">Tech Stack</p>
+      <h2 class="section-title">Teknologi <span class="text-grad">andalan</span> saya</h2>
+    </div>
+    <div class="techstack-marquee" data-aos="fade-up">
+      <div class="techstack-track">
+        <span class="tech-logo"><i class="fa-brands fa-php"></i><em>PHP</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-database"></i><em>MySQL</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-bootstrap"></i><em>Bootstrap</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-js"></i><em>JavaScript</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-html5"></i><em>HTML5</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-css3-alt"></i><em>CSS3</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-github"></i><em>GitHub</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-code"></i><em>VS Code</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-cloud"></i><em>Hostinger</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-bolt"></i><em>Vercel</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-server"></i><em>ByetHost</em></span>
+        <!-- duplicate for seamless loop -->
+        <span class="tech-logo"><i class="fa-brands fa-php"></i><em>PHP</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-database"></i><em>MySQL</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-bootstrap"></i><em>Bootstrap</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-js"></i><em>JavaScript</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-html5"></i><em>HTML5</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-css3-alt"></i><em>CSS3</em></span>
+        <span class="tech-logo"><i class="fa-brands fa-github"></i><em>GitHub</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-code"></i><em>VS Code</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-cloud"></i><em>Hostinger</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-bolt"></i><em>Vercel</em></span>
+        <span class="tech-logo"><i class="fa-solid fa-server"></i><em>ByetHost</em></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head text-center" data-aos="fade-up">
+      <p class="section-eyebrow">Testimoni</p>
+      <h2 class="section-title">Apa kata <span class="text-grad">klien saya</span></h2>
+    </div>
+
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-aos="fade-up">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="glass-card testimonial-card mx-auto">
+            <i class="fa-solid fa-quote-left quote-icon"></i>
+            <p>"Website UMKM saya jadi terlihat sangat profesional. Prosesnya cepat dan komunikasinya enak banget."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/80?img=32" alt="Klien 1" loading="lazy">
+              <div><strong>Rina Wulandari</strong><span>Pemilik UMKM</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="glass-card testimonial-card mx-auto">
+            <i class="fa-solid fa-quote-left quote-icon"></i>
+            <p>"Dashboard admin yang dibuat sangat membantu tim kami memantau data secara real-time."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/80?img=15" alt="Klien 2" loading="lazy">
+              <div><strong>Budi Santoso</strong><span>Manajer Operasional</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="glass-card testimonial-card mx-auto">
+            <i class="fa-solid fa-quote-left quote-icon"></i>
+            <p>"Website desa kami sekarang lebih transparan dan warga jadi lebih mudah mengakses informasi."</p>
+            <div class="testimonial-author">
+              <img src="https://i.pravatar.cc/80?img=48" alt="Klien 3" loading="lazy">
+              <div><strong>Agus Prasetyo</strong><span>Perangkat Desa</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-ctrl"><i class="fa-solid fa-chevron-left"></i></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span class="carousel-ctrl"><i class="fa-solid fa-chevron-right"></i></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-head text-center" data-aos="fade-up">
+      <p class="section-eyebrow">Kontak</p>
+      <h2 class="section-title">Mari <span class="text-grad">terhubung</span></h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4" data-aos="fade-up">
+        <div class="glass-card contact-card">
+          <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <h3>WhatsApp</h3>
+          <p>+62 857-1253-3746</p>
+          <a href="https://wa.me/6285712533746" target="_blank" rel="noopener" class="btn btn-grad-primary btn-sm-full magnetic ripple">Chat WhatsApp</a>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card contact-card">
+          <div class="contact-icon"><i class="fa-brands fa-instagram"></i></div>
+          <h3>Instagram</h3>
+          <p>@siwayyyyyyy</p>
+          <a href="https://instagram.com/siwayyyyyyy" target="_blank" rel="noopener" class="btn btn-outline-glass btn-sm-full magnetic ripple">Kunjungi Instagram</a>
+        </div>
+      </div>
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card contact-card">
+          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+          <h3>Email</h3>
+          <p>nsiwidwi@gmail.com</p>
+          <a href="mailto:nsiwidwi@gmail.com" class="btn btn-outline-glass btn-sm-full magnetic ripple">Kirim Email</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card contact-form-card mt-5" data-aos="fade-up">
+      <form id="contactForm" novalidate>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="cName" class="form-label">Nama</label>
+            <input type="text" class="form-control input-glass" id="cName" required>
+          </div>
+          <div class="col-md-6">
+            <label for="cEmail" class="form-label">Email</label>
+            <input type="email" class="form-control input-glass" id="cEmail" required>
+          </div>
+          <div class="col-12">
+            <label for="cMessage" class="form-label">Pesan</label>
+            <textarea class="form-control input-glass" id="cMessage" rows="4" required></textarea>
+          </div>
+          <div class="col-12 text-center">
+            <button type="submit" class="btn btn-grad-primary magnetic ripple">Kirim Pesan <i class="fa-solid fa-paper-plane"></i></button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container text-center" data-aos="zoom-in">
+    <h2>Punya Ide Website?</h2>
+    <p>Mari bangun website impian Anda bersama WayyyWeb.</p>
+    <a href="https://wayyyweb.vercel.app" target="_blank" rel="noopener" class="btn btn-cta-white magnetic ripple">Kunjungi WayyyWeb <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="row gy-4 align-items-center">
+      <div class="col-md-4">
+        <a href="#hero" class="brand-mark footer-brand">Siwi<span class="text-grad">Dwi</span></a>
+        <p class="footer-tagline">Building Modern Websites with Clean Code &amp; Great User Experience.</p>
+      </div>
+      <div class="col-md-4 text-md-center">
+        <div class="footer-socials">
+          <a href="https://wa.me/628139369459" target="_blank" rel="noopener" aria-label="WhatsApp" class="magnetic"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://instagram.com/siwayyyyyyy" target="_blank" rel="noopener" aria-label="Instagram" class="magnetic"><i class="fa-brands fa-instagram"></i></a>
+          <a href="mailto:nsiwidwi@gmail.com" aria-label="Email" class="magnetic"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub" class="magnetic"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <p class="footer-copy">© 2026 SiwiDwi</p>
+        <p class="footer-made">Made with <i class="fa-solid fa-heart"></i> by SiwiDwi</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<button id="backToTop" class="back-to-top magnetic" aria-label="Kembali ke atas">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
