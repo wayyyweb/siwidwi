@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHILLMRKT — Jersey Vintage & Preloved Original</title>
+<meta name="description" content="CHILLMRKT — jersey vintage kurasi, jersey bola langka, dan jersey preloved original. Terverifikasi, digrade satu-satu, satu drop satu kesempatan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0C10;
+    --bg-alt:#15171F;
+    --bg-alt2:#1A1D27;
+    --ink:#F7F8F5;
+    --muted:#9CA0AC;
+    --acid:#E8FF3D;
+    --acid-dim:#B4E01F;
+    --electric:#00E5FF;
+    --sunset:#FF4D1A;
+    --hotpink:#FF2E9F;
+    --line:#2A2E38;
+    --tag-hole:#0B0C10;
+    --radius:2px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+  /* Marquee ticker always keeps scrolling, even when the system-level
+     "reduce motion" preference is on — this bar is decorative/marketing
+     content, not essential motion, so we exempt it from the rule above. */
+  .marquee-track{
+    animation-duration:26s !important;
+    animation-iteration-count:infinite !important;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--acid); color:#0B0C10;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Anton',sans-serif; text-transform:uppercase; letter-spacing:0.01em;}
+
+  .wrap{max-width:1240px; margin:0 auto; padding:0 20px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--acid);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:8px; height:8px; background:var(--acid); display:inline-block; border-radius:1px;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:16px 28px;
+    border:none;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+    position:relative;
+  }
+  .btn-primary{
+    background:var(--acid);
+    color:#0B0C10;
+    clip-path:polygon(0 0, 100% 0, 100% 70%, 96% 100%, 0 100%);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(198,255,61,.25);}
+  .btn-primary:active{transform:translateY(0px);}
+  .btn-ghost{
+    background:transparent; color:var(--ink); border:1px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--ink);}
+  .btn-whatsapp{
+    background:transparent; color:#25D366; border:1px solid #25D366;
+  }
+  .btn-whatsapp:hover{ background:rgba(37,211,102,.1); transform:translateY(-2px);}
+
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(11,12,16,.78);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 20px;
+    max-width:1240px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo-mark{height:34px; width:auto; display:block; object-fit:contain;}
+  .footer-brand .logo-mark{height:40px;}
+  .nav-links{display:flex; gap:32px; font-size:13px; letter-spacing:0.04em; text-transform:uppercase; font-weight:500;}
+  .nav-links a{position:relative; padding:4px 0;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--acid);
+    transition:width .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-right{display:flex; align-items:center; gap:20px;}
+  .icon-btn{width:20px; height:20px; display:grid; place-items:center; cursor:pointer;}
+  .burger{display:none; flex-direction:column; gap:4px; cursor:pointer;}
+  .burger span{width:22px; height:2px; background:var(--ink);}
+
+  .marquee{
+    background:var(--acid); color:#0B0C10; overflow:hidden; white-space:nowrap;
+    border-bottom:1px solid var(--line);
+  }
+  .marquee-track{
+    display:inline-block; padding-left:100%;
+    animation:scrollmq 26s linear infinite;
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:12px; letter-spacing:0.08em;
+    padding-top:8px; padding-bottom:8px;
+  }
+  .marquee-track span{margin:0 28px;}
+  @keyframes scrollmq{ 0%{transform:translateX(0);} 100%{transform:translateX(-100%);} }
+
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex; align-items:center;
+    padding-top:60px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(0,229,255,.18), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 15% 85%, rgba(255,77,26,.16), transparent 60%),
+      radial-gradient(ellipse 40% 35% at 50% 50%, rgba(255,46,159,.10), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;
+    max-width:1240px; margin:0 auto; padding:40px 20px; width:100%;
+  }
+  .hero-copy .eyebrow{margin-bottom:20px;}
+  .hero h1{
+    font-size:clamp(48px, 8vw, 96px);
+    line-height:0.92;
+    color:var(--ink);
+  }
+  .hero h1 em{ font-style:normal; color:var(--acid);}
+  .hero p{
+    color:var(--muted); font-size:16px; max-width:440px; margin:22px 0 34px; line-height:1.6;
+  }
+  .hero-cta-row{display:flex; gap:16px; align-items:center; flex-wrap:wrap;}
+
+  .countdown{
+    display:flex; gap:14px; margin-top:36px;
+  }
+  .cd-unit{
+    background:var(--bg-alt); border:1px solid var(--line); padding:12px 14px; min-width:66px; text-align:center;
+  }
+  .cd-num{font-family:'JetBrains Mono',monospace; font-size:26px; font-weight:700; color:var(--sunset);}
+  .cd-label{font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; margin-top:4px;}
+
+  .hero-visual{
+    position:relative; height:520px; display:grid; place-items:center;
+    perspective:1100px;
+  }
+  .scene3d{
+    position:relative; width:100%; height:100%;
+    display:grid; place-items:center;
+    transform-style:preserve-3d;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1);
+    will-change:transform;
+  }
+  .orb{position:absolute; border-radius:50%; filter:blur(46px); pointer-events:none; mix-blend-mode:screen;}
+  .orb-a{width:230px; height:230px; background:var(--acid); opacity:.5; top:6%; left:6%; animation:orbFloat1 7s ease-in-out infinite;}
+  .orb-b{width:200px; height:200px; background:var(--electric); opacity:.5; bottom:8%; right:4%; animation:orbFloat2 9s ease-in-out infinite;}
+  .orb-c{width:170px; height:170px; background:var(--hotpink); opacity:.4; top:42%; right:18%; animation:orbFloat3 8s ease-in-out infinite;}
+  @keyframes orbFloat1{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(14px,-22px) scale(1.08);}}
+  @keyframes orbFloat2{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-18px,14px) scale(1.1);}}
+  @keyframes orbFloat3{0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(10px,16px) scale(0.95);}}
+
+  .cube-wrap{position:relative; width:230px; height:230px; transform-style:preserve-3d;}
+  .cube3d{
+    position:absolute; inset:0; transform-style:preserve-3d;
+    animation:cubeSpin 16s linear infinite;
+    transform:rotateX(-16deg) rotateY(24deg);
+  }
+  @keyframes cubeSpin{
+    from{transform:rotateX(-16deg) rotateY(0deg);}
+    to{transform:rotateX(-16deg) rotateY(360deg);}
+  }
+  .cface{
+    position:absolute; inset:0; display:grid; place-items:center;
+    background:rgba(20,22,28,.35); backdrop-filter:blur(2px);
+    border:1.5px solid; font-family:'Anton',sans-serif; font-size:56px; color:var(--ink);
+  }
+  .cface.f-front{ transform:translateZ(115px); border-color:var(--acid); box-shadow:0 0 40px rgba(232,255,61,.18) inset;}
+  .cface.f-back{ transform:translateZ(-115px) rotateY(180deg); border-color:var(--electric);}
+  .cface.f-right{ transform:rotateY(90deg) translateZ(115px); border-color:var(--hotpink);}
+  .cface.f-left{ transform:rotateY(-90deg) translateZ(115px); border-color:var(--electric);}
+  .cface.f-top{ transform:rotateX(90deg) translateZ(115px); border-color:var(--acid);}
+  .cface.f-bottom{ transform:rotateX(-90deg) translateZ(115px); border-color:var(--sunset);}
+
+  .ring3d{
+    position:absolute; width:340px; height:340px; border-radius:50%;
+    border:1.5px dashed var(--line);
+    transform-style:preserve-3d;
+    animation:ringSpin 22s linear infinite;
+  }
+  .ring3d.r2{width:400px; height:400px; animation-duration:28s; animation-direction:reverse; border-color:#2a2e3866;}
+  @keyframes ringSpin{ from{transform:rotateX(70deg) rotateZ(0deg);} to{transform:rotateX(70deg) rotateZ(360deg);} }
+
+  .drop-tag{
+    position:absolute; top:8%; right:4%; z-index:5;
+    background:var(--sunset); color:#0B0C10; font-family:'JetBrains Mono',monospace; font-weight:700;
+    font-size:11px; padding:6px 10px; letter-spacing:.06em; transform:rotate(4deg);
+    box-shadow:0 6px 18px rgba(255,77,26,.35);
+  }
+  @media (max-width:900px){
+    .cube-wrap{width:150px; height:150px;}
+    .cface{font-size:36px;}
+    .cface.f-front{transform:translateZ(75px);}
+    .cface.f-back{transform:translateZ(-75px) rotateY(180deg);}
+    .cface.f-right{transform:rotateY(90deg) translateZ(75px);}
+    .cface.f-left{transform:rotateY(-90deg) translateZ(75px);}
+    .cface.f-top{transform:rotateX(90deg) translateZ(75px);}
+    .cface.f-bottom{transform:rotateX(-90deg) translateZ(75px);}
+    .ring3d{width:220px; height:220px;}
+    .ring3d.r2{width:260px; height:260px;}
+  }
+  .scanlines{
+    position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode:overlay;
+  }
+
+  .section{padding:100px 0;}
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:48px; gap:20px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(32px,4.5vw,52px); line-height:.98;}
+  .section-head .desc{color:var(--muted); max-width:340px; font-size:14px; line-height:1.6;}
+
+  .grid-products{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .tag-card{
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    position:relative;
+    cursor:pointer;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), border-color .35s;
+    display:flex; flex-direction:column;
+  }
+  .tag-card:hover{ transform:translateY(-6px); border-color:#3a3e49; }
+  .tag-card.sold{
+    cursor:not-allowed;
+    filter:grayscale(0.85);
+    opacity:0.62;
+  }
+  .tag-card.sold:hover{ transform:none; border-color:var(--line); }
+  .tag-hole{
+    position:absolute; top:16px; left:16px; width:14px; height:14px; border-radius:50%;
+    background:var(--tag-hole); border:1px solid var(--line); z-index:3;
+  }
+  .tag-perf{
+    position:absolute; top:0; left:0; right:0; height:1px;
+    background-image:repeating-linear-gradient(to right, var(--line) 0, var(--line) 6px, transparent 6px, transparent 12px);
+  }
+  .tag-media{
+    position:relative; height:260px; overflow:hidden; background:var(--bg-alt2);
+  }
+  .tag-media .jersey-small{
+    width:100%; height:100%; display:grid; place-items:center;
+    transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .tag-card:hover .jersey-small{transform:scale(1.09);}
+  .tag-card.sold:hover .jersey-small{transform:none;}
+  .tag-media img{width:100%; height:100%; object-fit:cover; display:block;}
+  .grade-stamp{
+    position:absolute; bottom:12px; left:12px;
+    font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:.1em;
+    padding:5px 9px; border:1px solid currentColor;
+    text-transform:uppercase;
+  }
+  .grade-ok{color:var(--acid);}
+  .sold-flag{
+    position:absolute; top:12px; right:12px; background:var(--sunset); color:#0B0C10;
+    font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; padding:5px 8px; letter-spacing:.06em;
+  }
+  .nego-flag{
+    position:absolute; top:12px; left:36px; background:var(--electric); color:#0B0C10;
+    font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; padding:5px 8px; letter-spacing:.04em;
+  }
+  .tag-body{padding:18px 16px 20px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .tag-sku{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:.08em;}
+  .tag-name{font-size:16px; font-weight:700; margin-bottom:2px;}
+  .tag-specs{display:flex; flex-direction:column; gap:3px; margin:4px 0 8px;}
+  .tag-specs .row{display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);}
+  .tag-specs .row b{color:var(--ink); font-weight:600;}
+  .tag-meta{display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:10px; border-top:1px dashed var(--line);}
+  .tag-price{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--ink); font-size:15px;}
+  .tag-size{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);}
+  .sold-label{
+    font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--sunset); font-weight:700; letter-spacing:.08em; padding:8px 0;
+  }
+
+  .values{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
+    border:1px solid var(--line);
+  }
+  .value-card{background:var(--bg); padding:40px 32px;}
+  .value-num{font-family:'JetBrains Mono',monospace; color:var(--sunset); font-size:12px; letter-spacing:.1em;}
+  .value-card h3{font-size:24px; margin:14px 0 12px;}
+  .value-card p{color:var(--muted); font-size:14px; line-height:1.6;}
+
+  .ig-head{display:flex; align-items:center; gap:14px; margin-bottom:32px; flex-wrap:wrap;}
+  .ig-handle{font-family:'JetBrains Mono',monospace; color:var(--electric); font-size:14px;}
+
+  footer{border-top:1px solid var(--line); padding:70px 0 30px; background:var(--bg-alt);}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px;}
+  .footer-brand .logo{margin-bottom:14px;}
+  .footer-brand p{color:var(--muted); font-size:13px; max-width:280px; line-height:1.6;}
+  .footer-col h4{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:16px;}
+  .footer-col a{display:block; font-size:14px; margin-bottom:10px; color:var(--ink);}
+  .footer-col a:hover{color:var(--acid);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; margin-top:60px; padding-top:24px; border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); flex-wrap:wrap; gap:10px;
+  }
+
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .7s cubic-bezier(.2,.8,.2,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  #product-page{display:none;}
+  .product-page-active #home-page{display:none;}
+  .product-page-active #product-page{display:block;}
+  .breadcrumb{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); padding:24px 0;}
+  .breadcrumb a:hover{color:var(--acid);}
+  .product-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; padding-bottom:80px;}
+  .gallery-main{
+    height:560px; background:var(--bg-alt); border:1px solid var(--line); position:relative; overflow:hidden;
+    display:grid; place-items:center; cursor:zoom-in;
+  }
+  .gallery-main img{width:100%; height:100%; object-fit:cover; transition:transform .4s;}
+  .gallery-main.zoomed img{transform:scale(1.5);}
+  .gallery-thumbs{display:flex; gap:10px; margin-top:12px;}
+  .gthumb{width:70px; height:70px; background:var(--bg-alt2); border:1px solid var(--line); display:grid; place-items:center; cursor:pointer; overflow:hidden;}
+  .gthumb.active{border-color:var(--acid);}
+  .gthumb img{width:100%; height:100%; object-fit:cover;}
+
+  .pd-tag-row{display:flex; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+  .pd-title{font-size:clamp(28px,3.6vw,42px); line-height:1.05; margin-bottom:10px;}
+  .pd-sub{color:var(--muted); font-size:14px; margin-bottom:22px;}
+  .pd-price{font-family:'JetBrains Mono',monospace; font-size:28px; font-weight:700; margin-bottom:24px;}
+  .pd-grade-block{
+    display:flex; gap:14px; padding:16px; border:1px solid var(--line); background:var(--bg-alt); margin-bottom:24px; flex-wrap:wrap;
+  }
+  .pd-grade-block .g{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);}
+  .pd-grade-block .g b{display:block; color:var(--ink); font-size:15px; margin-top:2px;}
+  .size-row{display:flex; gap:10px; margin-bottom:28px; flex-wrap:wrap;}
+  .size-chip{
+    font-family:'JetBrains Mono',monospace; font-size:13px; padding:10px 16px; border:1px solid var(--line); cursor:pointer;
+    transition:all .2s;
+  }
+  .size-chip:hover, .size-chip.active{border-color:var(--acid); color:var(--acid);}
+  .accordion{border-top:1px solid var(--line);}
+  .acc-item{border-bottom:1px solid var(--line);}
+  .acc-head{
+    display:flex; justify-content:space-between; align-items:center; padding:18px 2px; cursor:pointer;
+    font-weight:600; font-size:14px; text-transform:uppercase; letter-spacing:.04em;
+  }
+  .acc-head .plus{font-family:'JetBrains Mono',monospace; color:var(--acid); transition:transform .3s;}
+  .acc-item.open .plus{transform:rotate(45deg);}
+  .acc-body{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .acc-item.open .acc-body{max-height:220px;}
+  .acc-body p{color:var(--muted); font-size:14px; line-height:1.7; padding-bottom:18px;}
+
+  .pd-cta-row{display:flex; gap:14px; margin-top:6px; flex-wrap:wrap;}
+  .pd-cta-row .btn-primary{flex:1; justify-content:center; min-width:180px;}
+  .pd-cta-row .btn-whatsapp{flex:1; justify-content:center; min-width:180px;}
+
+  .sticky-cta-mobile{
+    display:none; position:fixed; bottom:0; left:0; right:0; z-index:90;
+    background:rgba(11,12,16,.92); backdrop-filter:blur(10px); border-top:1px solid var(--line);
+    padding:12px 16px; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .sticky-cta-mobile .price{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px;}
+  .sticky-cta-mobile .btn{padding:12px 14px; font-size:11px;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; text-align:left;}
+    .hero-visual{height:340px; order:-1;}
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .grid-products{grid-template-columns:repeat(2,1fr);}
+    .values{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .product-grid{grid-template-columns:1fr; gap:32px;}
+    .gallery-main{height:400px;}
+    .sticky-cta-mobile{display:flex;}
+    .pd-cta-row{padding-bottom:76px;}
+  }
+  @media (max-width:520px){
+    .grid-products{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .countdown{gap:8px;}
+    .cd-unit{min-width:56px; padding:10px;}
+  }
+  :focus-visible{outline:2px solid var(--acid); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>TERVERIFIKASI CHILLMRKT</span><span>·</span>
+      <span>SATU JERSEY SATU PEMILIK</span><span>·</span>
+      <span>GRATIS ONGKIR MIN. RP 500RB</span><span>·</span>
+      <span>DROP 004 — 07.07.2026</span><span>·</span>
+      <span>NEGO? LANGSUNG CHAT WHATSAPP</span><span>·</span>
+      <span>TERVERIFIKASI CHILLMRKT</span><span>·</span>
+      <span>SATU JERSEY SATU PEMILIK</span><span>·</span>
+      <span>GRATIS ONGKIR MIN. RP 500RB</span><span>·</span>
+      <span>DROP 004 — 07.07.2026</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#" class="logo" onclick="showHome();return false;">
+      <img src="img/logo.jpeg" alt="CHILLMRKT" class="logo-mark">
+    </a>
+    <div class="nav-links">
+      <a href="#drops">Drop</a>
+      <a href="#shop">Toko</a>
+      <a href="#authenticity">Keaslian</a>
+      <a href="#feed">Jurnal</a>
+    </div>
+    <div class="nav-right">
+      <div class="icon-btn" title="Cari" aria-label="Cari">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <div class="icon-btn" title="Keranjang" aria-label="Keranjang">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      </div>
+      <div class="burger" aria-label="Menu"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+</header>
+
+<main id="home-page">
+
+  <section class="hero">
+    <div class="scanlines"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">DROP 004 · JERSEY VINTAGE KURASI</div>
+        <h1 class="display">KLAIM<br><em>DROP</em> INI<br>SEBELUM HABIS</h1>
+        <p>Jersey bola langka, satu-satunya, dan preloved original — hasil kurasi dari lemari, tribun, dan arsip kolektor. Tanpa restock, tanpa cetak ulang. Sekali diklaim, hilang selamanya.</p>
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" onclick="showProduct('jamaica')">Klaim Drop Ini →</button>
+          <a href="#shop" class="btn btn-ghost">Lihat Arsip</a>
+        </div>
+        <div class="countdown" id="countdown" aria-label="Sisa waktu drop ini">
+          <div class="cd-unit"><div class="cd-num" id="cd-d">02</div><div class="cd-label">Hari</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cd-h">14</div><div class="cd-label">Jam</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cd-m">08</div><div class="cd-label">Menit</div></div>
+          <div class="cd-unit"><div class="cd-num" id="cd-s">41</div><div class="cd-label">Detik</div></div>
+        </div>
+      </div>
+      <div class="hero-visual" id="hero-visual">
+        <div class="drop-tag mono">№ 004 / LANGKA</div>
+        <div class="scene3d" id="scene3d">
+          <div class="orb orb-a"></div>
+          <div class="orb orb-b"></div>
+          <div class="orb orb-c"></div>
+          <div class="ring3d"></div>
+          <div class="ring3d r2"></div>
+          <div class="cube-wrap">
+            <div class="cube3d">
+              <div class="cface f-front">07</div>
+              <div class="cface f-back"></div>
+              <div class="cface f-right"></div>
+              <div class="cface f-left"></div>
+              <div class="cface f-top"></div>
+              <div class="cface f-bottom"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 class="display">Drop<br>Terbaru</h2>
+        <p class="desc">Setiap jersey digrade saat masuk dan diberi nomor tag keaslian sendiri. Yang kamu lihat di sini adalah satu-satunya yang kami punya.</p>
+      </div>
+      <div class="grid-products" id="drops">
+
+        <div class="tag-card reveal" onclick="showProduct('jamaica')">
+          <div class="tag-perf"></div><div class="tag-hole"></div>
+          <div class="tag-media">
+            <div class="nego-flag">BISA NEGO</div>
+            <div class="jersey-small">
+              <img src="img/jamaica1.jpeg" alt="Jersey Jamaica Away 2026 Player Issue" loading="lazy">
+            </div>
+            <div class="grade-stamp grade-ok">KONDISI 10/10</div>
+          </div>
+          <div class="tag-body">
+            <div class="tag-sku">SKU · CM-2026-JAM01</div>
+            <div class="tag-name">Jersey Jamaica Away 2026 Player Issue</div>
+            <div class="tag-specs">
+              <div class="row"><span>Ukuran</span><b>L (Fit M)</b></div>
+              <div class="row"><span>PxL</span><b>71x50 cm</b></div>
+              <div class="row"><span>Warna</span><b>Hitam</b></div>
+              <div class="row"><span>Minus</span><b>-</b></div>
+            </div>
+            <div class="tag-meta"><span class="tag-price">Rp 185.000</span><span class="tag-size">SIZE L</span></div>
+          </div>
+        </div>
+
+        <div class="tag-card sold reveal">
+          <div class="tag-perf"></div><div class="tag-hole"></div>
+          <div class="tag-media">
+            <div class="sold-flag">SOLD OUT</div>
+            <div class="jersey-small">
+              <img src="img/indo.jpeg" alt="Jersey Indonesia Home 2024/2025" loading="lazy">
+            </div>
+          </div>
+          <div class="tag-body">
+            <div class="tag-sku">SKU · CM-2026-IDN01</div>
+            <div class="tag-name">Jersey Indonesia Home 2024/2025</div>
+            <div class="sold-label">SUDAH TERJUAL</div>
+          </div>
+        </div>
+
+        <div class="tag-card sold reveal">
+          <div class="tag-perf"></div><div class="tag-hole"></div>
+          <div class="tag-media">
+            <div class="sold-flag">SOLD OUT</div>
+            <div class="jersey-small">
+              <img src="img/argentina.jpeg" alt="Jersey Argentina Away 2026" loading="lazy">
+            </div>
+          </div>
+          <div class="tag-body">
+            <div class="tag-sku">SKU · CM-2026-ARG01</div>
+            <div class="tag-name">Jersey Argentina Away 2026</div>
+            <div class="sold-label">SUDAH TERJUAL</div>
+          </div>
+        </div>
+
+        <div class="tag-card reveal" onclick="showProduct('brazil')">
+          <div class="tag-perf"></div><div class="tag-hole"></div>
+          <div class="tag-media">
+            <div class="nego-flag">BISA NEGO</div>
+            <div class="jersey-small">
+              <img src="img/brazil1.jpeg" alt="Jersey Brazil Away 2026" loading="lazy">
+            </div>
+            <div class="grade-stamp grade-ok">KONDISI 10/10</div>
+          </div>
+          <div class="tag-body">
+            <div class="tag-sku">SKU · CM-2026-BRA01</div>
+            <div class="tag-name">Jersey Brazil Away 2026</div>
+            <div class="tag-specs">
+              <div class="row"><span>Ukuran</span><b>S (Fit M)</b></div>
+              <div class="row"><span>PxL</span><b>70x50 cm</b></div>
+              <div class="row"><span>Warna</span><b>Biru &amp; Hitam</b></div>
+              <div class="row"><span>Minus</span><b>-</b></div>
+            </div>
+            <div class="tag-meta"><span class="tag-price">Rp 150.000</span><span class="tag-size">SIZE S</span></div>
+          </div>
+        </div>
+
+        <div class="tag-card sold reveal">
+          <div class="tag-perf"></div><div class="tag-hole"></div>
+          <div class="tag-media">
+            <div class="sold-flag">SOLD OUT</div>
+            <div class="jersey-small">
+              <img src="img/barcelona.jpeg" alt="Jersey Barcelona Home 2006/06" loading="lazy">
+            </div>
+          </div>
+          <div class="tag-body">
+            <div class="tag-sku">SKU · CM-2026-BCN01</div>
+            <div class="tag-name">Jersey Barcelona Home 2006/06</div>
+            <div class="sold-label">SUDAH TERJUAL</div>
+          </div>
+        </div>
+
+        <div class="tag-card sold reveal">
+          <div class="tag-perf"></div><div class="tag-hole"></div>
+          <div class="tag-media">
+            <div class="sold-flag">SOLD OUT</div>
+            <div class="jersey-small">
+              <img src="img/arsenal.jpeg" alt="Jersey Arsenal Away 2006/07" loading="lazy">
+            </div>
+          </div>
+          <div class="tag-body">
+            <div class="tag-sku">SKU · CM-2026-ARS01</div>
+            <div class="tag-name">Jersey Arsenal Away 2006/07</div>
+            <div class="sold-label">SUDAH TERJUAL</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="authenticity" style="padding-top:0;">
+    <div class="wrap">
+      <div class="values reveal">
+        <div class="value-card">
+          <div class="value-num mono">KURASI</div>
+          <h3>Bukan gudang. Watchlist.</h3>
+          <p>Setiap jersey dipilih langsung oleh tim yang benar-benar nonton pertandingannya. Tanpa stok asal-asalan, tanpa beli borongan — cuma piece yang layak dimiliki.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num mono">LANGKA</div>
+          <h3>Satu tag, satu pemilik.</h3>
+          <p>Sebagian besar piece cuma ada dalam satu ukuran, satu kondisi. Begitu ukuranmu diklaim, jersey itu hilang dari peredaran selamanya.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-num mono">PRELOVED</div>
+          <h3>Digrade, bukan ditebak.</h3>
+          <p>Kondisi tertera jelas di setiap swing tag, lengkap dengan catatan minus — jadi kamu tahu persis apa yang bakal sampai sebelum klaim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="feed">
+    <div class="wrap">
+      <div class="ig-head reveal">
+        <div class="eyebrow">LANGSUNG DARI ARSIP</div>
+        <span class="ig-handle mono">@chillmrkt2nd</span>
+      </div>
+      <div class="reveal">
+         <!-- Elfsight Social Feed | Untitled Social Feed -->
+		<script src="https://elfsightcdn.com/platform.js" async></script>
+	<div class="elfsight-app-912ebc18-8978-4a72-b509-2c518d18e0ce" data-elfsight-app-lazy></div>
+      </div>
+      <p class="mono" style="color:var(--muted); font-size:11px; margin-top:16px;">Feed Instagram ditenagai widget Elfsight — ganti ID widget di atas dengan milikmu dari dashboard Elfsight yang tersambung ke @chillmrkt2nd.</p>
+    </div>
+  </section>
+
+</main>
+
+<div id="product-page">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="#" onclick="showHome();return false;">Beranda</a> / <a href="#" onclick="showHome();return false;">Toko</a> / <span id="pd-crumb">Jersey Jamaica Away 2026 Player Issue</span></div>
+    <div class="product-grid">
+      <div class="pd-gallery">
+        <div class="gallery-main" id="gallery-main" onclick="this.classList.toggle('zoomed')">
+          <img src="img/jamaica1.jpeg" alt="Jersey Jamaica Away 2026 Player Issue" id="pd-main-img" loading="lazy">
+        </div>
+        <div class="gallery-thumbs">
+          <div class="gthumb active" onclick="switchGalleryImg('img/jamaica1.jpeg', this)"><img src="img/jamaica 1.jpg" alt="Tampak depan" loading="lazy"></div>
+          <div class="gthumb" onclick="switchGalleryImg('img/jamaica2.jpeg', this)"><img src="img/jamaica 2.jpg" alt="Tampak belakang" loading="lazy"></div>
+          <div class="gthumb" onclick="switchGalleryImg('img/jamaica3.jpeg', this)"><img src="img/jamaica 3.jpg" alt="Swing tag" loading="lazy"></div>
+          <div class="gthumb" onclick="switchGalleryImg('img/jamaica4.jpeg', this)"><img src="img/jamaica 4.jpg" alt="Detail kain" loading="lazy"></div>
+	  <div class="gthumb" onclick="switchGalleryImg('img/jamaica5.jpeg', this)"><img src="img/jamaica 5.jpg" alt="Detail kain" loading="lazy"></div>
+          <div class="gthumb" onclick="switchGalleryImg('img/jamaica6.jpeg', this)"><img src="img/jamaica 6.jpg" alt="Detail kain" loading="lazy"></div>
+        </div>
+      </div>
+
+      <div class="pd-info">
+        <div class="pd-tag-row">
+          <span class="grade-stamp grade-ok" style="position:static;">KONDISI 10/10</span>
+          <span class="mono" style="font-size:11px; color:var(--muted);" id="pd-sku">SKU · CM-2026-JAM01</span>
+        </div>
+        <h1 class="pd-title display" id="pd-title">Jersey Jamaica Away 2026 Player Issue</h1>
+        <p class="pd-sub">Jersey preloved original · player issue · satu-satunya untuk ukuran ini · sudah dicek keasliannya.</p>
+        <div class="pd-price mono" id="pd-price">Rp 185.000</div>
+
+        <div class="pd-grade-block" id="pd-grade-block">
+          <div class="g mono">UKURAN<b>L (Fit M)</b></div>
+          <div class="g mono">PxL<b>71x50 cm</b></div>
+          <div class="g mono">WARNA<b>Hitam</b></div>
+          <div class="g mono">MINUS<b>-</b></div>
+        </div>
+
+        <div class="mono" style="font-size:11px; color:var(--muted); margin-bottom:10px; letter-spacing:.08em;">PILIH UKURAN</div>
+        <div class="size-row">
+          <div class="size-chip">S</div>
+          <div class="size-chip">M</div>
+          <div class="size-chip active">L</div>
+          <div class="size-chip">XL</div>
+        </div>
+
+        <div class="pd-cta-row">
+          <button class="btn btn-primary" id="claim-btn" onclick="claimDrop()">Klaim Drop Ini →</button>
+          <a class="btn btn-whatsapp" href="https://wa.me/6281234567890?text=Halo%20CHILLMRKT%2C%20saya%20mau%20nego%20untuk%20jersey%20ini" target="_blank" rel="noopener">Nego? Chat WhatsApp</a>
+        </div>
+
+        <div class="accordion" style="margin-top:36px;">
+          <div class="acc-item open">
+            <div class="acc-head" onclick="toggleAcc(this)"><span>Laporan Kondisi</span><span class="plus mono">+</span></div>
+            <div class="acc-body"><p>Kondisi 10/10, tidak ada bolong atau sobek, jahitan dan label masih original. Sudah dicek dan digrade oleh tim CHILLMRKT sebelum naik listing.</p></div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-head" onclick="toggleAcc(this)"><span>Ukuran &amp; Fit</span><span class="plus mono">+</span></div>
+            <div class="acc-body"><p>Label ukuran L, namun potongan pas di badan seperti size M standar lokal. Cek PxL (Panjang x Lebar) di atas sebelum klaim.</p></div>
+          </div>
+          <div class="acc-item">
+            <div class="acc-head" onclick="toggleAcc(this)"><span>Pengiriman &amp; Retur</span><span class="plus mono">+</span></div>
+            <div class="acc-body"><p>Dikirim 1–2 hari kerja dengan packing aman. Karena setiap piece cuma ada satu, retur hanya berlaku untuk sengketa keaslian barang.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky-cta-mobile">
+    <span class="price mono" id="pd-price-mobile">Rp 185.000</span>
+    <button class="btn btn-primary" onclick="claimDrop()">Klaim →</button>
+    <a class="btn btn-whatsapp" href="https://wa.me/6281234567890?text=Halo%20CHILLMRKT%2C%20saya%20mau%20nego" target="_blank" rel="noopener">Nego</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <img src="img/logo.jpeg" alt="CHILLMRKT" class="logo-mark">
+        </div>
+        <p>Jersey vintage kurasi dan jersey bola langka, dicek keasliannya dan digrade sebelum setiap drop. Follow arsipnya di Instagram <span class="mono" style="color:var(--electric);">@chillmrkt2nd</span>.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Toko</h4>
+        <a href="#shop">Jersey Vintage</a>
+        <a href="#shop">Jersey Second-Hand</a>
+        <a href="#shop">Jersey Bola Langka</a>
+        <a href="#shop">Jersey Preloved Original</a>
+      </div>
+      <div class="footer-col">
+        <h4>Perusahaan</h4>
+        <a href="#authenticity">Proses Keaslian</a>
+        <a href="#feed">Jurnal</a>
+        <a href="#">Kontak</a>
+        <a href="#">Jual Jerseymu</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kebijakan</h4>
+        <a href="#">Kebijakan Pengiriman</a>
+        <a href="#">Retur &amp; Komplain</a>
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat &amp; Ketentuan</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CHILLMRKT — Semua jersey dicek keasliannya secara in-house.</span>
+      <span>By wayyyweb.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const products = {
+    jamaica: {
+      crumb: 'Jersey Jamaica Away 2026 Player Issue',
+      title: 'Jersey Jamaica Away 2026 Player Issue',
+      sku: 'SKU · CM-2026-JAM01',
+      price: 'Rp 185.000',
+      size: 'L (Fit M)',
+      pxl: '71x50 cm',
+      warna: 'Hitam',
+      minus: '-',
+      activeSize: 2,
+      images: [
+        {src:'img/jamaica1.jpeg', alt:'Tampak depan'},
+        {src:'img/jamaica2.jpeg', alt:'Tampak belakang'},
+        {src:'img/jamaica3.jpeg', alt:'Swing tag'},
+        {src:'img/jamaica4.jpeg', alt:'Detail kain'},
+	{src:'img/jamaica5.jpeg', alt:'Detail kain'},
+	{src:'img/jamaica6.jpeg', alt:'Detail kain'}
+
+      ]
+    },
+    brazil: {
+      crumb: 'Jersey Brazil Away 2026',
+      title: 'Jersey Brazil Away 2026',
+      sku: 'SKU · CM-2026-BRA01',
+      price: 'Rp 150.000',
+      size: 'S (Fit M)',
+      pxl: '70x50 cm',
+      warna: 'Biru & Hitam',
+      minus: '-',
+      activeSize: 0,
+      images: [
+        {src:'img/brazil1.jpeg', alt:'Tampak depan'},
+        {src:'img/brazil2.jpeg', alt:'Tampak belakang'},
+        {src:'img/brazil3.jpeg', alt:'Swing tag'},
+        {src:'img/brazil4.jpeg', alt:'Detail kain'},
+        {src:'img/brazil5.jpeg', alt:'Detail kain'},
+        {src:'img/brazil6.jpeg', alt:'Detail kain'}
+      ]
+    }
+  };
+
+  function pad(n){return String(n).padStart(2,'0');}
+  const dropTarget = Date.now() + (2*86400 + 14*3600 + 8*60 + 41)*1000;
+  function tickCountdown(){
+    const diff = Math.max(0, dropTarget - Date.now());
+    const d = Math.floor(diff/86400000);
+    const h = Math.floor((diff%86400000)/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('cd-d').textContent = pad(d);
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s);
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const heroVisual = document.getElementById('hero-visual');
+  const scene3d = document.getElementById('scene3d');
+  if(heroVisual && scene3d){
+    heroVisual.addEventListener('mousemove', (e)=>{
+      const r = heroVisual.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - 0.5;
+      const y = (e.clientY - r.top)/r.height - 0.5;
+      scene3d.style.transform = `rotateY(${x*22}deg) rotateX(${-y*22}deg)`;
+    });
+    heroVisual.addEventListener('mouseleave', ()=>{ scene3d.style.transform = ''; });
+  }
+  window.addEventListener('scroll', ()=>{
+    const y = window.scrollY;
+    if(scene3d) scene3d.style.marginTop = Math.min(y*0.15, 60) + 'px';
+  });
+
+  function switchGalleryImg(src, thumbEl){
+    const main = document.getElementById('pd-main-img');
+    if(main) main.src = src;
+    document.querySelectorAll('.gthumb').forEach(t=>t.classList.remove('active'));
+    if(thumbEl) thumbEl.classList.add('active');
+  }
+
+  function showProduct(key){
+    const p = products[key] || products.jamaica;
+    document.getElementById('pd-crumb').textContent = p.crumb;
+    document.getElementById('pd-title').textContent = p.title;
+    document.getElementById('pd-sku').textContent = p.sku;
+    document.getElementById('pd-price').textContent = p.price;
+    document.getElementById('pd-price-mobile').textContent = p.price;
+    document.getElementById('pd-grade-block').innerHTML =
+      '<div class="g mono">UKURAN<b>'+p.size+'</b></div>'+
+      '<div class="g mono">PxL<b>'+p.pxl+'</b></div>'+
+      '<div class="g mono">WARNA<b>'+p.warna+'</b></div>'+
+      '<div class="g mono">MINUS<b>'+p.minus+'</b></div>';
+    document.querySelectorAll('.size-chip').forEach((c,i)=>{
+      c.classList.toggle('active', i===p.activeSize);
+    });
+    if(p.images && p.images.length){
+      const mainImg = document.getElementById('pd-main-img');
+      if(mainImg){ mainImg.src = p.images[0].src; mainImg.alt = p.title; }
+      const thumbsWrap = document.querySelector('.gallery-thumbs');
+      if(thumbsWrap){
+        thumbsWrap.innerHTML = p.images.map((img,i)=>
+          '<div class="gthumb'+(i===0?' active':'')+'" onclick="switchGalleryImg(\''+img.src+'\', this)"><img src="'+img.src+'" alt="'+img.alt+'" loading="lazy"></div>'
+        ).join('');
+      }
+    }
+    document.body.classList.add('product-page-active');
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+  function showHome(){
+    document.body.classList.remove('product-page-active');
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+
+  function toggleAcc(head){
+    const item = head.parentElement;
+    const wasOpen = item.classList.contains('open');
+    item.parentElement.querySelectorAll('.acc-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  }
+
+  document.querySelectorAll('.size-row').forEach(row=>{
+    row.addEventListener('click', (e)=>{
+      if(e.target.classList.contains('size-chip')){
+        row.querySelectorAll('.size-chip').forEach(c=>c.classList.remove('active'));
+        e.target.classList.add('active');
+      }
+    });
+  });
+
+  function claimDrop(){
+    document.querySelectorAll('#claim-btn').forEach(btn=>{
+      const original = btn.innerHTML;
+      btn.innerHTML = 'Diklaim ✓';
+      btn.style.background = '#B4E01F';
+      setTimeout(()=>{ btn.innerHTML = original; btn.style.background=''; }, 1600);
+    });
+  }
+</script>
+</body>
+</html>
